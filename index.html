@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PulseFlow | Smart Stadium</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Header -->
+        <header class="glass-header">
+            <div class="header-content">
+                <div class="user-profile">
+                    <img src="https://i.pravatar.cc/100?img=11" alt="User Profile" class="avatar">
+                    <div>
+                        <h2>Welcome, Alex</h2>
+                        <p class="seat-info">Section 104 • Row G • Seat 12</p>
+                    </div>
+                </div>
+                <button class="icon-btn notification-btn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="badge pulse"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <!-- View: Dashboard (Home) -->
+            <section id="view-home" class="view active-view">
+                <div class="section-title">
+                    <h3>Live Venue Status</h3>
+                </div>
+                
+                <!-- Heatmap Widget -->
+                <div class="glass-card heatmap-card">
+                    <div class="card-header">
+                        <h4><i class="fa-solid fa-map-location-dot"></i> Crowd Density</h4>
+                        <span class="status-indicator live">Live</span>
+                    </div>
+                    <div class="heatmap-visual">
+                        <!-- Simulated Stadium Map -->
+                        <div class="stadium-graphic">
+                            <div class="zone zone-n density-high tooltip" data-tooltip="High Traffic"></div>
+                            <div class="zone zone-s density-low tooltip" data-tooltip="Clear"></div>
+                            <div class="zone zone-e density-med tooltip" data-tooltip="Moderate"></div>
+                            <div class="zone zone-w density-low tooltip" data-tooltip="Clear"></div>
+                            <div class="field"></div>
+                            
+                            <!-- Smart Route Overlay -->
+                            <svg class="route-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                <path d="M 10,90 Q 20,50 50,50 T 80,10" class="animated-route" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="primary-btn full-width" onclick="navigate('navigation')">
+                            <i class="fa-solid fa-location-arrow"></i> Find Low-Traffic Route
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Predictive Alerts -->
+                <div class="section-title mt-4">
+                    <h3>AI Insights</h3>
+                </div>
+                <div class="insights-container">
+                    <div class="insight-card warning">
+                        <div class="insight-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="insight-text">
+                            <h5>Bottleneck Predicted</h5>
+                            <p>North Gate will surge in 15 mins. Use East Gate for exit.</p>
+                        </div>
+                    </div>
+                    <div class="insight-card info">
+                        <div class="insight-icon"><i class="fa-solid fa-burger"></i></div>
+                        <div class="insight-text">
+                            <h5>Optimal Snack Time</h5>
+                            <p>Lines at Section 104 concessions are currently zero.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View: Virtual Queue (Concessions) -->
+            <section id="view-queue" class="view">
+                <div class="section-title">
+                    <h3>Virtual Concessions</h3>
+                    <p>Order now, we'll notify you when to grab & go.</p>
+                </div>
+
+                <!-- Active Queue Status -->
+                <div id="active-queue" class="glass-card active-queue hidden">
+                    <div class="queue-status">
+                        <div class="queue-spinner"></div>
+                        <div class="queue-details">
+                            <h4>Preparing Order #4092</h4>
+                            <p>Burger Peak (Sec 108)</p>
+                            <span class="est-time">Est. wait: 4 mins</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vendor-list">
+                    <!-- Vendor Item -->
+                    <div class="vendor-card glass-card">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=300&q=80" alt="Burger">
+                        <div class="vendor-info">
+                            <div class="vendor-header">
+                                <h4>Burger Peak</h4>
+                                <span class="wait-badge low"><i class="fa-regular fa-clock"></i> 2 min</span>
+                            </div>
+                            <p>Section 108 • Burgers, Fries, Shakes</p>
+                            <div class="vendor-actions">
+                                <button class="primary-btn sm" onclick="joinQueue(this)">Join Queue</button>
+                                <button class="secondary-btn sm"><i class="fa-solid fa-fingerprint"></i> Grab & Go</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vendor Item -->
+                    <div class="vendor-card glass-card">
+                        <img src="https://images.unsplash.com/photo-1623341214825-9f4f963727da?auto=format&fit=crop&w=300&q=80" alt="Drinks">
+                        <div class="vendor-info">
+                            <div class="vendor-header">
+                                <h4>Cold Brews & Co.</h4>
+                                <span class="wait-badge high"><i class="fa-regular fa-clock"></i> 12 min</span>
+                            </div>
+                            <p>Section 112 • Draft Beer, Pretzels</p>
+                            <div class="vendor-actions">
+                                <button class="primary-btn sm" onclick="joinQueue(this)">Join Queue</button>
+                                <button class="secondary-btn sm"><i class="fa-solid fa-fingerprint"></i> Grab & Go</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View: Navigation & AR -->
+            <section id="view-navigation" class="view">
+                <div class="ar-container">
+                    <div class="camera-feed-mockup">
+                        <!-- Simulating AR overlay on camera -->
+                        <div class="ar-overlay">
+                            <div class="ar-marker" style="top: 30%; left: 50%;">
+                                <div class="marker-content">
+                                    <i class="fa-solid fa-chevron-up"></i>
+                                    <span>50 ft</span>
+                                    <p>Seat 104G</p>
+                                </div>
+                            </div>
+                            <div class="ar-hud">
+                                <div class="hud-stat">
+                                    <i class="fa-solid fa-users"></i> Density: Low
+                                </div>
+                                <div class="hud-stat">
+                                    <i class="fa-solid fa-stopwatch"></i> ETA: 2m
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card nav-details mt-4">
+                    <h4>Current Route</h4>
+                    <ul class="route-steps">
+                        <li class="completed">Enter West Gate</li>
+                        <li class="active">Take Escalator B (Less Crowded)</li>
+                        <li>Proceed down Concourse 1</li>
+                        <li>Arrive at Section 104</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- View: Accessibility -->
+            <section id="view-accessibility" class="view">
+                <div class="section-title">
+                    <h3>Accessibility Hub</h3>
+                    <p>Customize your PulseFlow experience.</p>
+                </div>
+                
+                <div class="glass-card settings-card">
+                    <div class="setting-item">
+                        <div class="setting-text">
+                            <h4>OneCourt Haptic Feedback</h4>
+                            <p>Translate game events to device vibrations.</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="haptic-toggle" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-text">
+                            <h4>High Contrast AR</h4>
+                            <p>Enhance visibility of digital overlays.</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-text">
+                            <h4>Audio Descriptions</h4>
+                            <p>Live AI-generated play-by-play audio.</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="glass-card support-card mt-4">
+                    <div class="support-icon"><i class="fa-solid fa-wheelchair"></i></div>
+                    <div class="support-text">
+                        <h4>Request Mobile Concierge</h4>
+                        <p>Need physical assistance? We'll dispatch staff immediately to your location.</p>
+                    </div>
+                    <button class="primary-btn mt-2">Request Assistance</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="navigate('home')" id="nav-home">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" onclick="navigate('navigation')" id="nav-navigation">
+                <i class="fa-solid fa-compass"></i>
+                <span>Navigate</span>
+            </button>
+            <button class="nav-item action-fab" onclick="navigate('queue')">
+                <div class="fab-inner">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+            </button>
+            <button class="nav-item" onclick="navigate('accessibility')" id="nav-accessibility">
+                <i class="fa-solid fa-universal-access"></i>
+                <span>Access</span>
+            </button>
+            <button class="nav-item" onclick="navigate('profile')" id="nav-profile">
+                <i class="fa-regular fa-user"></i>
+                <span>Profile</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
